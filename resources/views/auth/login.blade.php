@@ -43,5 +43,13 @@
                 {{ __('Log in') }}
             </x-primary-button>
         </div>
+        <div class="flex items-center justify-end mt-4">
+            <p>nog geen account registreer nu:</p>
+            <x-primary-button  class="ms-3">
+                <a href="{{ route('register') }}">registreer</a>
+
+            </x-primary-button>
+
+        </div>
     </form>
 </x-guest-layout>
