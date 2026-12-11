@@ -1,3 +1,83 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .site h1, .site h2, .site h3, .site h4 {
+        @apply font-display font-semibold tracking-tight text-gras-900;
+    }
+
+    .site :focus-visible {
+        @apply outline-none ring-2 ring-lucht-600 ring-offset-2 ring-offset-room;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .container-site {
+        @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+    }
+
+    /* Knoppen */
+    .knop {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-bold transition;
+    }
+    .knop-primair {
+        @apply bg-gras-700 text-white shadow-sm hover:bg-gras-800 active:bg-gras-900;
+    }
+    .knop-rand {
+        @apply border-2 border-gras-200 bg-white text-gras-800 hover:border-gras-400 hover:bg-gras-50;
+    }
+    .knop-klein {
+        @apply px-4 py-2 text-sm;
+    }
+
+    /* Kaarten */
+    .kaart {
+        @apply rounded-2xl border border-gras-100 bg-white p-6 shadow-zacht;
+    }
+
+    /* Formulieren */
+    .label {
+        @apply mb-1.5 block text-sm font-bold text-gras-900;
+    }
+    .invoer {
+        @apply block w-full rounded-xl border-2 border-gras-200 bg-white px-4 py-3 text-base text-inkt placeholder:text-inkt/40 focus:border-gras-500 focus:ring-0;
+    }
+    .invoer-fout {
+        @apply border-bloesem-600 bg-bloesem-50;
+    }
+    .foutmelding {
+        @apply mt-1.5 text-sm font-semibold text-bloesem-700;
+    }
+    .hulptekst {
+        @apply mt-1.5 text-sm text-inkt/70;
+    }
+
+    /* Kleine labels */
+    .chip {
+        @apply inline-flex items-center rounded-full bg-gras-100 px-3 py-1 text-sm font-bold text-gras-800;
+    }
+
+    .sectiekop {
+        @apply mb-5 text-2xl sm:text-3xl;
+    }
+
+    /* Tekstpagina's (info, privacy) */
+    .tekst p {
+        @apply mb-4 leading-relaxed;
+    }
+    .tekst h2 {
+        @apply mb-3 mt-10 text-2xl;
+    }
+    .tekst ul {
+        @apply mb-4 list-disc space-y-1.5 pl-6;
+    }
+}

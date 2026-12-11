@@ -1,11 +1,15 @@
 <?php
 
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// ---- Publiek ----
+Route::view('/', 'home')->name('home');
+Route::view('/info', 'info')->name('info');
+Route::view('/privacy', 'privacy')->name('privacy');
+Route::get('/contact', [ContactController::class, 'toon'])->name('contact');
+Route::post('/contact', [ContactController::class, 'verzend'])->middleware('throttle:5,1')->name('contact.verzend');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
